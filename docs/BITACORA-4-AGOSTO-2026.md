@@ -94,7 +94,7 @@ Creado porque `vercel dev` no leía las variables de entorno locales. Carga `.en
 Agregado link `· Manual` junto al link `Admin`: index, escuela, sala, compania, agenda, comunidad, contacto, reservar, noticias, convenios, convenio-sunca, cine-viajero, nosotros, atrapasuenos.
 
 #### 8.3 `.env.vercel`
-- `ADMIN_PASSWORD` actualizada a `Mndrgr4Admin2026!!`
+- `ADMIN_PASSWORD` actualizada (el valor no se escribe en documentos)
 
 ### 9. Archivos creados (resumen)
 
