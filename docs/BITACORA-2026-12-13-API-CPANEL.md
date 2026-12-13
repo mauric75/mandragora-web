@@ -128,6 +128,23 @@ No hace falta reiniciar Apache ni el servidor.
 - Reserva pública de prueba: 201 en Supabase y eliminada después por REST.
 - Comentarios: listar 5 existentes, crear uno de prueba y borrarlo: 200 en los tres pasos.
 
+## Notificaciones push (13/12/2026)
+
+- Se generó un par nuevo de claves VAPID (la privada anterior no estaba en ningún archivo).
+- `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` y `VAPID_SUBJECT` quedaron en el `.env` del servidor.
+- `assets/js/push.js` tiene la clave pública nueva y renueva solo la suscripción del navegador cuando detecta claves distintas (marca `mandragora-push-v2`).
+- `sw.js` subió a `CACHE_VERSION = 'v6'` para que los navegadores no sigan sirviendo la copia vieja.
+- `health` informa `vapid: true`.
+- **Pendiente:** crear la tabla `mandragora_push_subscriptions` en Supabase (no existía). Hasta entonces, el envío devuelve un error de tabla inexistente.
+
+## Copia de respaldo en Vercel (13/12/2026)
+
+- Se actualizaron `ADMIN_PASSWORD` y `ADMIN_SESSION_SECRET` en el entorno Production.
+- Se eliminaron `ADMIN_PASSWORD_EDITOR` y `ADMIN_PASSWORD_CONSULTA` (eran credenciales públicas del documento y no se usaban).
+- Se publicó main con la documentación limpia: los documentos ya no muestran contraseñas ni secretos.
+- El panel de respaldo acepta la contraseña nueva (204) y rechaza la vieja (401).
+- El historial de Git sigue conservando los valores viejos, pero ya están rotados.
+
 ## Pendientes
 
 1. **Clave de servicio de Supabase** (`SUPABASE_SERVICE_ROLE_KEY`): cargada el 13/12/2026. Comentarios y reservas funcionan.
