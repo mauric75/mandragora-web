@@ -16,7 +16,7 @@ El dominio `mandragora.uy` ya se sirve desde cPanel, no desde Vercel.
 - **Sitio estático:** `/home/a397078/public_html`
 - **API Node:** `/home/a397078/api-app`, aplicación Passenger `mandragora-api` en `/api`
 - **Datos públicos:** `/home/a397078/public_html/data/*.json`
-- **Datos privados:** `/home/a397078/private-data/` (reservas; permisos 0600)
+- **Datos privados:** `/home/a397078/private-data/` (respaldo local de reservas; las reservas reales viven en Supabase)
 - **Reiniciar la API:** tocar `/home/a397078/api-app/tmp/restart.txt`
 - **Variables de entorno:** `/home/a397078/api-app/.env` (nunca versionar)
 - **Vercel:** queda solo como respaldo/rollback durante 30 días. No es producción.

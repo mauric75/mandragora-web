@@ -43,10 +43,10 @@ Archivo `api-app/lib/storage.js`:
 | `/api/docentes` (docentes y obras) | Funciona | `public_html/data/docentes.json` y `obras.json` |
 | `/api/docentes` (upload de imágenes) | Funciona | `public_html/assets/images/uploads/` |
 | `/api/noticias-save` | Funciona | `public_html/data/noticias.json` |
-| `/api/reservas` | Funciona con guardado local | `private-data/reservas.json` |
-| `/api/docentes` (comentarios) | Pendiente de Supabase | Supabase |
-| `/api/push` | Pendiente de Supabase y VAPID | Supabase |
-| `/api/push-send` | Pendiente de Supabase y VAPID | Supabase |
+| `/api/reservas` | Funciona | Supabase (tabla `reservas`) |
+| `/api/docentes` (comentarios) | Funciona | Supabase (tabla `comentarios`) |
+| `/api/push` | Suscripción lista; envío pendiente de VAPID | Supabase |
+| `/api/push-send` | Pendiente de VAPID | — |
 | `/api/mercadopago` | Devuelve 501 (fuera de alcance) | — |
 | `/api/ai-admin/chat` | Devuelve 501 (fuera de alcance) | — |
 
@@ -58,14 +58,16 @@ Archivo `api-app/lib/storage.js`:
 - Devuelve `/assets/images/uploads/<aleatorio>.<ext>`.
 - La carpeta se crea sola en la primera subida.
 
-### 5. Reservas sin Supabase (puente)
+### 5. Reservas y comentarios con Supabase
 
-Mientras no esté la clave de servicio de Supabase:
+El 13/12/2026 se cargó `SUPABASE_SERVICE_ROLE_KEY` en el `.env` del servidor (clave `service_role` del proyecto `qreponqhjjqfzsqjweza`, verificado que no está vencida). A partir de ahí:
 
-- El formulario público guarda la reserva en `private-data/reservas.json`.
-- El panel la muestra igual que antes.
-- Cuando se configure Supabase, la API vuelve a usarlo automáticamente.
-- Las reservas guardadas en el puente se pueden importar a Supabase después.
+- El formulario público de reservas vuelve a guardar en Supabase (tabla `reservas`).
+- El panel muestra las reservas reales que ya existían.
+- Los comentarios públicos y del panel funcionan de nuevo contra la tabla `comentarios`.
+- El puente local (`private-data/reservas.json`) queda solo como respaldo automático si algún día falta la clave. No se usa mientras Supabase esté configurado.
+
+> La clave no se escribe en ninguna documentación ni en el repositorio. Vive solo en `/home/a397078/api-app/.env` (permisos `0600`).
 
 ### 6. Configuración y seguridad
 
@@ -121,11 +123,15 @@ No hace falta reiniciar Apache ni el servidor.
 - Reserva pública: 201 y visible en el panel.
 - Reserva sin sesión en el panel: 401.
 - Imagen de prueba eliminada después de verificar.
+- Con Supabase conectado (13/12/2026): `health` informa `supabase: true`.
+- Reservas reales de Supabase visibles en el panel: 4 (totales y pendientes correctos).
+- Reserva pública de prueba: 201 en Supabase y eliminada después por REST.
+- Comentarios: listar 5 existentes, crear uno de prueba y borrarlo: 200 en los tres pasos.
 
 ## Pendientes
 
-1. **Clave de servicio de Supabase** (`SUPABASE_SERVICE_ROLE_KEY`): sin ella no funcionan comentarios, push ni el listado de reservas en Supabase.
-2. **Claves VAPID** (`VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`): sin ellas no se pueden enviar notificaciones.
+1. **Clave de servicio de Supabase** (`SUPABASE_SERVICE_ROLE_KEY`): cargada el 13/12/2026. Comentarios y reservas funcionan.
+2. **Claves VAPID** (`VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`): falta la privada; sin ella no se pueden enviar notificaciones. Hay que decidir si se recupera o se genera un par nuevo (los suscriptos actuales tendrían que volver a suscribirse).
 3. **Pagos** (`MERCADOPAGO_ACCESS_TOKEN`): etapa posterior.
 4. **Chat IA**: fuera de alcance por decisión del usuario.
 5. **Roles editor/consulta**: las contraseñas están vacías; hoy solo se usa admin.
