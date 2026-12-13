@@ -1,6 +1,6 @@
 // Mandrágora — Web Push: botón de activar notificaciones + suscripción
 (function () {
-  var VAPID_PUBLIC_KEY = 'BGzBEECV_PlkO2WBn8ix-_4EzUNLm5hbRIeua55CJ0biqjHqijCL0I4jbTLH1sfCbjh-KrW9vjzbb6vO8Wp6DNo';
+  var VAPID_PUBLIC_KEY = 'BJo7Dv3mM-D_siY-WUxVnvx13W8wJhEFJQ2vsFoJyAtmCsE7ZKI43JE_t03LZeBy0LkBcSLtk0RjbUs8NK1qpmM';
   var SUBSCRIBE_ENDPOINT = '/api/push';
 
   function urlBase64ToUint8Array(base64String) {
@@ -12,14 +12,31 @@
     return outputArray;
   }
 
+  // Compara la clave usada por la suscripción guardada en el navegador con la clave actual.
+  // Si el sitio cambió de claves, la suscripción vieja no sirve y hay que renovarla.
+  function sameKey(subscription, keyBytes) {
+    var current = subscription && subscription.options && subscription.options.applicationServerKey;
+    if (!current) return false;
+    var existing = new Uint8Array(current);
+    if (existing.length !== keyBytes.length) return false;
+    for (var i = 0; i < existing.length; i++) {
+      if (existing[i] !== keyBytes[i]) return false;
+    }
+    return true;
+  }
+
   function subscribeUser() {
+    var keyBytes = urlBase64ToUint8Array(VAPID_PUBLIC_KEY);
     return navigator.serviceWorker.ready
       .then(function (reg) {
         return reg.pushManager.getSubscription().then(function (existing) {
-          if (existing) return existing;
-          return reg.pushManager.subscribe({
-            userVisibleOnly: true,
-            applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY),
+          if (existing && sameKey(existing, keyBytes)) return existing;
+          var renew = existing ? existing.unsubscribe() : Promise.resolve();
+          return renew.then(function () {
+            return reg.pushManager.subscribe({
+              userVisibleOnly: true,
+              applicationServerKey: keyBytes,
+            });
           });
         });
       })
@@ -30,6 +47,7 @@
           body: JSON.stringify({ action: 'subscribe', subscription: sub }),
         }).then(function () {
           localStorage.setItem('mandragora-push', 'subscribed');
+          localStorage.setItem('mandragora-push-v2', 'subscribed');
           return true;
         });
       })
@@ -76,8 +94,8 @@
   function init() {
     if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) return;
     if (location.protocol !== 'https:' && location.hostname !== 'localhost') return;
-    if (Notification.permission === 'granted' || Notification.permission === 'denied') return;
-    if (localStorage.getItem('mandragora-push') === 'denied') return;
+    if (Notification.permission === 'denied' || localStorage.getItem('mandragora-push') === 'denied') return;
+    if (localStorage.getItem('mandragora-push-v2') === 'subscribed') return;
 
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', createButton);
