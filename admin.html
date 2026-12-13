@@ -962,6 +962,8 @@ body.menu-open { overflow: hidden; position: fixed; width: 100%; }
     var filtered = filter==='all' ? reservas : reservas.filter(function(r){ return r.servicio===filter; });
     var container = document.getElementById('reservas-table');
     var empty = document.getElementById('reservas-empty');
+    statsReservas.textContent = reservas.length;
+    statsPendientes.textContent = reservas.filter(function(r){ return r.estado === 'pendiente'; }).length;
     container.replaceChildren();
     if(!filtered.length){ empty.style.display='block'; return; }
     empty.style.display='none';
@@ -995,10 +997,6 @@ body.menu-open { overflow: hidden; position: fixed; width: 100%; }
     });
     tbl.appendChild(tbody);
     container.appendChild(tbl);
-
-    // Update stats
-    statsReservas.textContent = reservas.length;
-    statsPendientes.textContent = reservas.filter(function(r){ return r.estado === 'pendiente'; }).length;
   }
 
   document.querySelectorAll('#reservas-filters button').forEach(function(btn){
