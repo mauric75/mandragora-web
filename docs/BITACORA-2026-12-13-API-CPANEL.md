@@ -136,6 +136,8 @@ No hace falta reiniciar Apache ni el servidor.
 - `sw.js` subió a `CACHE_VERSION = 'v6'` para que los navegadores no sigan sirviendo la copia vieja.
 - `health` informa `vapid: true`.
 - **Pendiente:** crear la tabla `mandragora_push_subscriptions` en Supabase (no existía). Hasta entonces, el envío devuelve un error de tabla inexistente.
+- **Hecho:** tabla creada por el usuario el 13/12/2026; el envío responde `{"ok":true,"total":0,...}`.
+- **Hecho:** la pestaña Chat IA del panel quedó oculta (`display:none`) y fuera de `VALID_TABS` hasta que se implemente.
 
 ## Copia de respaldo en Vercel (13/12/2026)
 

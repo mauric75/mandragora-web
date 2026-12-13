@@ -576,7 +576,7 @@ body.menu-open { overflow: hidden; position: fixed; width: 100%; }
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
       <span>Push</span>
     </button>
-    <button data-tab="chat">
+    <button data-tab="chat" style="display:none">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
       <span>Chat IA</span>
     </button>
@@ -907,7 +907,7 @@ body.menu-open { overflow: hidden; position: fixed; width: 100%; }
   document.getElementById('logout-btn').addEventListener('click', logout);
 
   // ── Tabs ─────────────────────────────
-  var VALID_TABS = ['reservas','noticias','docentes','agenda','obras','push','chat','comentarios'];
+  var VALID_TABS = ['reservas','noticias','docentes','agenda','obras','push','comentarios'];
   function switchTab(tabName){
     if(VALID_TABS.indexOf(tabName)===-1) tabName = 'reservas';
     document.querySelectorAll('.tabs button').forEach(function(b){ b.classList.remove('active'); });
