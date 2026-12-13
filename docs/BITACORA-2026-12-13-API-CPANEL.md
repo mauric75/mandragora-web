@@ -129,7 +129,7 @@ No hace falta reiniciar Apache ni el servidor.
 3. **Pagos** (`MERCADOPAGO_ACCESS_TOKEN`): etapa posterior.
 4. **Chat IA**: fuera de alcance por decisión del usuario.
 5. **Roles editor/consulta**: las contraseñas están vacías; hoy solo se usa admin.
-6. **Rotar credenciales**: ver alerta de seguridad abajo.
+6. **Rotar credenciales**: hecho en cPanel el 13/12/2026 (contraseña de admin y secreto de sesión). Falta actualizar la copia de Vercel cuando se decida desplegarla.
 
 ## Alerta de seguridad (13/12/2026)
 
@@ -137,7 +137,8 @@ No hace falta reiniciar Apache ni el servidor.
 - `docs/DOC-TECNICO-IA.md` y `docs/BITACORA-4-AGOSTO-2026.md` tenían contraseñas y un secreto de sesión escritos.
 - La copia en Vercel los servía públicamente (`/docs/...`).
 - Ya se reemplazaron por marcadores en el repositorio, pero el historial de Git y la copia actual de Vercel los conservan.
-- **Acción recomendada:** cambiar la contraseña de admin y el secreto de sesión, y no volver a escribir credenciales en documentos.
+- **Acción tomada (13/12/2026):** se cambió la contraseña de admin y se rotó el secreto de sesión en cPanel. La contraseña nueva no está escrita en el repositorio.
+- **Pendiente:** actualizar la contraseña en la copia de Vercel (requiere un despliegue nuevo) y no volver a escribir credenciales en documentos.
 
 ## Rollback
 
