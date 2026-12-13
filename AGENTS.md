@@ -84,7 +84,8 @@ deploy/                    ← este es EL repo (mauric75/mandragora-web)
 3. **Verificar deploys.** `vercel --prod` solo desde `main`. `vercel` a secas para previews.
 4. **Documentar todo** en `deploy/docs/` (bitácoras MD).
 5. **No desactivar la protección de deploy de Vercel.**
-6. **Producción es `deploy-phi-wheat.vercel.app`** — no confundir con previews.
+6. **Producción es `https://mandragora.uy`** (cPanel). `deploy-phi-wheat.vercel.app` es el respaldo, no producción.
+7. **Planificación:** intervención mínima de Mauricio, sin decisiones técnicas para él, y primero lo simple, gratuito y de menor riesgo (ver reglas globales de OpenCode).
 
 ## Comandos útiles
 
