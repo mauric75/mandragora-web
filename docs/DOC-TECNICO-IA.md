@@ -148,11 +148,13 @@ La respuesta de DeepSeek se registra en `admin_logs` (solo primeros 200 chars de
 
 ### Variables de entorno (Preview)
 
+> ⚠️ Los valores reales NUNCA se documentan. Viven solo en las variables de entorno de Vercel y en el `.env` del servidor cPanel.
+
 ```
-ADMIN_PASSWORD=MandragoraAdmin2026!
-ADMIN_PASSWORD_EDITOR=MandragoraEditor2026!
-ADMIN_PASSWORD_CONSULTA=MandragoraConsulta2026!
-ADMIN_SESSION_SECRET=mndrgr2026secretsessionkey987654321
+ADMIN_PASSWORD=<contraseña admin>
+ADMIN_PASSWORD_EDITOR=<contraseña editor>
+ADMIN_PASSWORD_CONSULTA=<contraseña consulta>
+ADMIN_SESSION_SECRET=<secreto largo y aleatorio>
 DEEPSEEK_API_KEY=sk-...
 SUPABASE_URL=https://qreponqhjjqfzsqjweza.supabase.co
 SUPABASE_SERVICE_ROLE_KEY=eyJ...

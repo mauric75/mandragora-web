@@ -7,9 +7,29 @@ Instrucciones para IAs y nuevas ventanas de ZCode que trabajen en este proyecto.
 ## ¿Qué es Mandrágora?
 
 Casa de teatro, escuela de artes escénicas y compañía de producción en Montevideo, Uruguay.
-Producción: https://deploy-phi-wheat.vercel.app
+Producción: https://mandragora.uy (sitio nuevo en cPanel) · Respaldo: https://deploy-phi-wheat.vercel.app
 
-## Arquitectura
+## ⚠️ Estado actual (13/12/2026): migrado a cPanel
+
+El dominio `mandragora.uy` ya se sirve desde cPanel, no desde Vercel.
+
+- **Sitio estático:** `/home/a397078/public_html`
+- **API Node:** `/home/a397078/api-app`, aplicación Passenger `mandragora-api` en `/api`
+- **Datos públicos:** `/home/a397078/public_html/data/*.json`
+- **Datos privados:** `/home/a397078/private-data/` (reservas; permisos 0600)
+- **Reiniciar la API:** tocar `/home/a397078/api-app/tmp/restart.txt`
+- **Variables de entorno:** `/home/a397078/api-app/.env` (nunca versionar)
+- **Vercel:** queda solo como respaldo/rollback durante 30 días. No es producción.
+
+Reglas nuevas:
+
+1. `docs/` **no** se publica en cPanel. No subirlo a `public_html`.
+2. El repositorio es **público**: nunca escribir contraseñas, claves ni secretos en documentación, código ni bitácoras.
+3. Los datos ya no viven en GitHub: editarlos por el panel o por la API. GitHub es solo código.
+
+> La tabla de arquitectura de abajo describe la etapa Vercel (histórica, útil para rollback).
+
+## Arquitectura (etapa Vercel, histórica)
 
 | Componente | Tecnología | Detalle |
 |-----------|-----------|--------|

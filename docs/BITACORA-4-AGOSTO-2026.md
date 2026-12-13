@@ -80,9 +80,9 @@ Manual en Markdown con 11 secciones: primeros pasos, dashboard, noticias, agenda
 Creado porque `vercel dev` no leía las variables de entorno locales. Carga `.env.vercel`, sirve estáticos y funciones API. Uso: `node dev-server.js`.
 
 #### 7.2 Contraseña de admin
-- **Correcta:** `Mndrgr4Admin2026!!`
+- **Correcta:** ver gestor de contraseñas (no se escribe en documentos).
 - **Archivo:** `.env.vercel` (NO `.env.local`)
-- **Issue:** `vercel env pull` no desencripta variables sensibles. El `.env.vercel` tenía un valor viejo (`MandragoraAdmin2026!`). Se actualizó.
+- **Issue:** `vercel env pull` no desencripta variables sensibles. El `.env.vercel` tenía un valor viejo (ya reemplazado). Se actualizó.
 
 ### 8. Cambios en archivos existentes
 

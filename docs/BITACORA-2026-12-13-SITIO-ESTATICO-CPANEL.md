@@ -1,0 +1,63 @@
+# Bitácora — Sitio estático publicado en cPanel (13/12/2026)
+
+## Resultado
+
+El sitio público de Mandrágora quedó publicado en `https://mandragora.uy`, servido directamente por el hosting cPanel (`vhosts66.montevideo.net.uy`, cuenta `a397078`). Vercel no se tocó y sigue disponible como respaldo.
+
+## Qué se subió
+
+- 144 archivos, 44,3 MB descomprimidos (38,6 MB comprimidos).
+- 27 páginas HTML (públicas + `admin.html`, `manual.html`, `guia-rapida.html`, `noticias-admin.html`, `push-admin.html`).
+- `data/` con `agenda.json`, `docentes.json`, `obras.json`, `noticias.json`.
+- `assets/` con imágenes en uso, fuentes, logos, JS y `reel-presentacion.mp4`.
+- `sw.js`, `manifest.json`, `robots.txt`, `sitemap.xml`, `404.html`, `.htaccess`.
+
+## Qué se excluyó
+
+- `.env.local`, `.env.vercel`, `.env.example`.
+- `api/`, `supabase/`, `netlify/`, `.vercel/`, `.zcode/`, `.git/`.
+- `docs/` y todos los `.md` internos (excepto los que son páginas).
+- `assets/docs/Vestuario (4).pdf` (40 MB, interno).
+- Carpetas de imágenes sin referencias: `alternativas`, `infernum`, `remandragorawebdiseoconlanding`, `atrapadaenlapantalla`.
+- `assets/videos/noches-criminales-mandragora.mp4` (sin referencias).
+- Prototipos `menu-prototype.html`, `menu-variations.html` y `presentacion-admin.*`.
+- `debug.log`, `nul`, `dev-server.js`, `build_reels.py`, `package.json`.
+
+## Cambios aplicados antes de publicar
+
+- `sitemap.xml` y `robots.txt` apuntando a `https://mandragora.uy`.
+- `og:url` y `og:image` de las páginas apuntando a `https://mandragora.uy`.
+- `sw.js` a `v6`, excluyendo `/api/` del caché.
+- `.htaccess`: `DirectoryIndex`, `Options -Indexes`, `ErrorDocument 404`, bloqueo de `.env`/`.md`/`.log`, cabeceras `nosniff` y `Referrer-Policy`, compresión y caché.
+
+## Verificaciones
+
+- 33 URLs probadas: todas 200, salvo `/deploy.php` (404, ya borrado).
+- `/assets/` y `/data/` devuelven 403 (listados bloqueados).
+- Página inexistente devuelve 404 con el diseño propio.
+- Imágenes de docentes con tilde y video de 14 MB responden 200.
+- `http://` redirige a `https://` en dominio y `www`.
+- Navegador real: sin errores de consola, sin imágenes faltantes (solo el `lightbox-img` vacío, esperado).
+- Correo intacto: MX `mail.mandragora.uy`, webmail 200, 1 cuenta (`a397078`).
+
+## Rollback
+
+1. Borrar el contenido de `public_html` (dejar `.well-known`, `cgi-bin`, `.user.ini`, `php.ini`).
+2. Restaurar `.htaccess` desde `tmp/htaccess-original-20261213.txt`.
+3. El ZIP del sitio está en `C:\Users\HP\Documents\Mandragora\backups\sitio-mandragora-pre-cpanel-2026-12-13.zip`.
+4. Tag de git: `respaldo-pre-migracion-20261213`.
+
+## Pendientes
+
+- Etapa 2: API Node en `/api` (login, agenda, docentes, obras, noticias, reservas, push).
+- El panel `admin.html` no funciona hasta que exista la API real.
+- Pagos y chat IA: después.
+- Migrar Supabase a cuenta de Mandrágora: antes de los pagos.
+- Llevar estos cambios al repo (sitemap, robots, og:url, sw.js) cuando se autorice; eso dispara un deploy de Vercel.
+
+## Notas técnicas
+
+- La app de prueba Passenger (`prueba`) se deshabilitó, desregistró y su carpeta se borró.
+- `WebApp` (contenedores) no funciona en este servidor por `user.max_user_namespaces = 0`.
+- El instalador temporal `deploy.php` se borró; el ZIP de `tmp/` también.
+- El respaldo del `.htaccess` original quedó en `tmp/htaccess-original-20261213.txt`.
