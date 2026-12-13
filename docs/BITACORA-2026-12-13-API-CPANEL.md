@@ -137,6 +137,7 @@ No hace falta reiniciar Apache ni el servidor.
 - `health` informa `vapid: true`.
 - **Pendiente:** crear la tabla `mandragora_push_subscriptions` en Supabase (no existía). Hasta entonces, el envío devuelve un error de tabla inexistente.
 - **Hecho:** tabla creada por el usuario el 13/12/2026; el envío responde `{"ok":true,"total":0,...}`.
+- **Probado de punta a punta (13/12/2026):** dos dispositivos suscriptos (computadora y celular); envío `{"ok":true,"total":2,"sent":2,"failed":0}` y las dos notificaciones llegaron.
 - **Hecho:** la pestaña Chat IA del panel quedó oculta (`display:none`) y fuera de `VALID_TABS` hasta que se implemente.
 
 ## Copia de respaldo en Vercel (13/12/2026)
