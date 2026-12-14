@@ -7,10 +7,9 @@
 // upload: multipart/form-data con campo "file"
 
 import { hasValidAdminSession, getAdminSessionRole } from './lib/admin-auth.js';
-import { getClientIp } from './lib/client-ip.js';
 import { logAdminAction } from './lib/audit.js';
 import { createClient } from '@supabase/supabase-js';
-import { checkRateLimit } from './lib/rate-limit.js';
+import { checkRateLimit, getClientIp } from './lib/rate-limit.js';
 
 const GITHUB_OWNER = 'mauric75';
 const GITHUB_REPO = 'mandragora-web';
