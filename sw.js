@@ -1,6 +1,6 @@
 // Subí la versión acá cada vez que hagas un deploy con cambios importantes.
 // Al cambiar el número, el service worker borra el caché viejo automáticamente.
-const CACHE_VERSION = 'v6';
+const CACHE_VERSION = 'v7';
 const CACHE = `mandragora-${CACHE_VERSION}`;
 
 const ASSETS = [
