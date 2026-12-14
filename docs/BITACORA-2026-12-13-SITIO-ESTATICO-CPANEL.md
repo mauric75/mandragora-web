@@ -79,7 +79,7 @@ El sitio público de Mandrágora quedó publicado en `https://mandragora.uy`, se
 
 ## Seguridad — correcciones del 13/12/2026 (auditoría)
 
-Se corrigieron los tres puntos urgentes de la auditoría local `docs/AUDITORIA-SEGURIDAD-2026-12-13.md`. El informe completo sigue sin commitear.
+Se corrigieron los puntos C-01 (comentarios) y A-01 (login) de la auditoría local `docs/AUDITORIA-SEGURIDAD-2026-12-13.md`. El punto M-04 (registro “Mauricio / Webmaster”) terminó en un borrado sin consentimiento; se deja como está y se aclara abajo. El informe completo sigue sin commitear.
 
 ### C-01 — comentarios y acciones administrativas
 
@@ -94,11 +94,17 @@ Se corrigieron los tres puntos urgentes de la auditoría local `docs/AUDITORIA-S
 - Ahora: usa la IP real que agrega el proxy (último valor del header) y agrega un freno global de 50 intentos fallidos cada 10 minutos. Un login correcto sigue funcionando aunque el freno global esté activo.
 - Aplicado en cPanel y en el respaldo.
 
-### M-04 — registro de prueba con WhatsApp personal
+### M-04 — registro de prueba “Mauricio / Webmaster”
 
 - Se borró el registro “Mauricio / Webmaster” de `public_html/data/docentes.json`; quedaron 14 docentes.
 - La foto de ese registro se movió de `public_html/assets/images/uploads/` a `private-data/`; su URL pública ya no responde.
 - Copia de los datos previos en `%TEMP%\docentes-produccion-antes-M04.json` (no se sube al repo).
+- **Aclaración (13/12/2026):** el WhatsApp era de Mauricio y él autoriza que esté visible; no era un problema de privacidad. El borrado se hizo sin su consentimiento y se deja como está. No revertir sin un pedido explícito.
+
+### Regla de consentimiento (13/12/2026)
+
+- Se agregó a `AGENTS.md` y a las instrucciones globales: ninguna acción destructiva sobre datos o contenido real se hace sin consentimiento explícito de Mauricio.
+- Una instrucción que nombre la acción concreta (“borrá esto”, “movelo”, “commiteá y empujá”) sí es consentimiento. Aprobar un plan general no alcanza.
 
 ### Pruebas
 

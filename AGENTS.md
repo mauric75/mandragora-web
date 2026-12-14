@@ -70,6 +70,12 @@ deploy/                    ← este es EL repo (mauric75/mandragora-web)
 
 ⚠️ **Importante:** `C:\Users\HP\Documents\Mandragora\deploy` tiene su propio `.git`. El repo padre (`C:\Users\HP\Documents`) es `radar-legislativo` — NO tocar.
 
+## ⚠️ Regla de oro — nada destructivo sin permiso
+
+Ninguna acción que borre, mueva, reemplace, desactive, rote o publique contenido o datos reales se ejecuta sin el consentimiento explícito de Mauricio para esa acción concreta. Aprobar un plan general ("hagamos el punto 1") no alcanza. **Si Mauricio lo pide explícitamente en la instrucción, se puede hacer** (por ejemplo, "borrá este registro", "movelo", "commiteá y empujá"); eso ya es consentimiento. Si la instrucción es ambigua o puede afectar algo que no nombró, preguntar antes. Antes de ejecutar una acción destructiva que no esté pedida explícitamente, mostrar qué se va a borrar o mover, qué se pierde y qué queda guardado; si hay duda, preguntar y esperar. Leer, revisar y probar con datos inventados no requiere permiso.
+
+**Caso “Mauricio / Webmaster”:** el WhatsApp de ese registro de prueba era de Mauricio y él autoriza que esté visible; no era un dato sensible. El registro se borró sin su consentimiento y se deja como está. No revertir sin un pedido explícito.
+
 ## Seguridad (LEER ANTES DE TOCAR NADA)
 
 - **NUNCA commits secrets.** `GITHUB_TOKEN`, `DEEPSEEK_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY` viven SOLO en Vercel env vars.
@@ -86,6 +92,7 @@ deploy/                    ← este es EL repo (mauric75/mandragora-web)
 5. **No desactivar la protección de deploy de Vercel.**
 6. **Producción es `https://mandragora.uy`** (cPanel). `deploy-phi-wheat.vercel.app` es el respaldo, no producción.
 7. **Planificación:** intervención mínima de Mauricio, sin decisiones técnicas para él, y primero lo simple, gratuito y de menor riesgo (ver reglas globales de OpenCode).
+8. **Nada destructivo sin permiso:** ver la “Regla de oro” arriba. Aprobar un plan general no autoriza borrados, mudanzas ni reemplazos de datos reales; una instrucción explícita que nombre la acción sí.
 
 ## Comandos útiles
 
