@@ -71,13 +71,15 @@ export function hasValidAdminSession(req) {
 }
 
 export function getAdminSessionRole(req) {
+  // No alcanza con leer el rol del texto de la cookie: hay que validar la firma
+  // y el vencimiento. Si la sesión no es válida, no hay rol.
+  if (!hasValidAdminSession(req)) return null;
   const value = getCookieValue(req);
-  if (!value) return null;
   const separator = value.lastIndexOf('.');
   if (separator < 1) return null;
-  const payload = value.slice(0, separator);
-  const parts = payload.split('.');
-  return parts.length >= 3 ? parts[2] : 'admin';
+  const parts = value.slice(0, separator).split('.');
+  const role = parts.length >= 3 ? parts[2] : '';
+  return ['admin', 'editor', 'consulta'].includes(role) ? role : null;
 }
 
 export function clearSessionCookie(req) {
