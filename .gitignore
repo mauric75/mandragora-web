@@ -4,3 +4,6 @@
 !.env.example
 .env.vercel
 .env*.local
+
+# Informes de auditoría de seguridad: mantener locales hasta cerrar los puntos abiertos
+docs/AUDITORIA-SEGURIDAD-*.md
