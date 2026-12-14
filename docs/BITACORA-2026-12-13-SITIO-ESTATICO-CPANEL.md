@@ -61,3 +61,12 @@ El sitio público de Mandrágora quedó publicado en `https://mandragora.uy`, se
 - `WebApp` (contenedores) no funciona en este servidor por `user.max_user_namespaces = 0`.
 - El instalador temporal `deploy.php` se borró; el ZIP de `tmp/` también.
 - El respaldo del `.htaccess` original quedó en `tmp/htaccess-original-20261213.txt`.
+
+## Modo oscuro único (13/12/2026, pedido del cliente)
+
+- Se retiró el modo claro del sitio: queda solo el modo oscuro.
+- El botón de tema quedó oculto por CSS (.theme-toggle, #menu-theme-toggle y los controles de menu-variations.html), sin borrar el código.
+- Cada página fuerza data-theme="dark" al cargar y guarda mandragora-theme=dark. Si un visitante tenía el claro guardado, al recargar vuelve a oscuro.
+- Páginas de pago (pagar.html, error.html, exito.html) pasaron a la paleta oscura (#0D1A3E / #111E4A).
+- sw.js subió a CACHE_VERSION = 'v7' para descartar el caché viejo.
+- Verificado en el sitio real: 27 archivos publicados, sin errores de consola, botón invisible en escritorio y menú móvil, y fondo gb(13,26,62) incluso con el modo claro guardado.

@@ -15,7 +15,7 @@
 
 
 
-<script>(function(){var t=localStorage.getItem("mandragora-theme");if(t!=="light")document.documentElement.setAttribute("data-theme","dark");})()</script>
+<script>(function(){document.documentElement.setAttribute("data-theme","dark");try{localStorage.setItem("mandragora-theme","dark");}catch(e){}})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -586,6 +586,7 @@ body.menu-open { overflow: hidden; position: fixed; width: 100%; }
 .nav-item__dropdown a:hover { opacity: 1; background: var(--c-bg-soft); }
 .nav-item.is-active > .nav-item__trigger { color: var(--c-gold); opacity: 1; }
 </style>
+<style>.theme-toggle,#menu-theme-toggle{display:none !important}</style>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
