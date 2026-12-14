@@ -70,3 +70,9 @@ El sitio público de Mandrágora quedó publicado en `https://mandragora.uy`, se
 - Páginas de pago (pagar.html, error.html, exito.html) pasaron a la paleta oscura (#0D1A3E / #111E4A).
 - sw.js subió a CACHE_VERSION = 'v7' para descartar el caché viejo.
 - Verificado en el sitio real: 27 archivos publicados, sin errores de consola, botón invisible en escritorio y menú móvil, y fondo gb(13,26,62) incluso con el modo claro guardado.
+## Línea en el borde de la foto del inicio (13/12/2026)
+
+- Síntoma: en formato vertical (celular o ventana angosta) aparecía una línea fina dorada arriba del botón Reservar, que se movía y parpadeaba.
+- Causa: .scene__photo flota 8 px en bucle (nimation: float). En vertical ocupa todo el ancho y su borde inferior queda justo arriba de los botones; la costura del borde se ve y se mueve con la animación.
+- Arreglo: en @media (max-width: 880px) la foto queda quieta (nimation: none). En escritorio el efecto sigue igual.
+- Verificado en el navegador a 613 px de ancho: sin animación en la foto, borde inferior en 289 px y botón en 303 px, sin línea visible.
