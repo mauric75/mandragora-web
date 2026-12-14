@@ -5,6 +5,7 @@
 import { createClient } from '@supabase/supabase-js';
 import webpush from 'web-push';
 import { hasValidAdminSession } from './lib/admin-auth.js';
+import { checkRateLimit, getClientIp } from './lib/rate-limit.js';
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -12,6 +13,15 @@ export default async function handler(req, res) {
 
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Método no permitido' });
+
+  // Suscribirse es público: se frena por IP antes de tocar Supabase.
+  if ((req.body || {}).action === 'subscribe') {
+    const ip = getClientIp(req);
+    if (!checkRateLimit(`push-subscribe:${ip}`, 10, 3600_000)) {
+      res.setHeader('Retry-After', '3600');
+      return res.status(429).json({ error: 'Demasiadas suscripciones desde esta conexión. Intentá más tarde.' });
+    }
+  }
 
   const supabaseUrl = process.env.SUPABASE_URL;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -26,15 +36,21 @@ export default async function handler(req, res) {
     // ── SUBSCRIBE (público) ──
     if (action === 'subscribe') {
       const { subscription } = req.body || {};
-      if (!subscription || !subscription.endpoint || !subscription.keys) {
+      const endpoint = subscription && subscription.endpoint;
+      const keys = subscription && subscription.keys;
+      const valida =
+        typeof endpoint === 'string' && endpoint.length <= 1000 && /^https:\/\//i.test(endpoint) &&
+        keys && typeof keys.p256dh === 'string' && keys.p256dh.length > 0 && keys.p256dh.length <= 200 &&
+        typeof keys.auth === 'string' && keys.auth.length > 0 && keys.auth.length <= 100;
+      if (!valida) {
         return res.status(400).json({ error: 'Suscripción inválida' });
       }
       const { error } = await supabase
         .from('mandragora_push_subscriptions')
         .upsert({
-          endpoint: subscription.endpoint,
-          p256dh: subscription.keys.p256dh,
-          auth: subscription.keys.auth,
+          endpoint,
+          p256dh: keys.p256dh,
+          auth: keys.auth,
           user_agent: req.headers['user-agent'] || null,
           last_seen_at: new Date().toISOString(),
         }, { onConflict: 'endpoint' });

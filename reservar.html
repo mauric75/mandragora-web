@@ -445,6 +445,10 @@ img{max-width:100%;display:block}
       <label>Mensaje (opcional)</label>
       <textarea id="mensaje" placeholder="Contanos qué necesitás..."></textarea>
     </div>
+    <div class="form-group" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">
+      <label for="mandragora_hp">No completar</label>
+      <input type="text" id="mandragora_hp" name="mandragora_hp" tabindex="-1" autocomplete="off">
+    </div>
     <div id="status"></div>
     <div class="step-actions">
       <button class="btn btn--ghost" id="back-3">← Atrás</button>
@@ -678,7 +682,8 @@ img{max-width:100%;display:block}
           nombre: nombre,
           whatsapp: whatsapp,
           email: email,
-          mensaje: mensaje
+          mensaje: mensaje,
+          mandragora_hp: (document.getElementById('mandragora_hp') || {}).value || ''
         })
       });
       saved = response.ok;
