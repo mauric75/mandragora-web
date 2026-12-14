@@ -76,3 +76,43 @@ El sitio público de Mandrágora quedó publicado en `https://mandragora.uy`, se
 - Causa: .scene__photo flota 8 px en bucle (nimation: float). En vertical ocupa todo el ancho y su borde inferior queda justo arriba de los botones; la costura del borde se ve y se mueve con la animación.
 - Arreglo: en @media (max-width: 880px) la foto queda quieta (nimation: none). En escritorio el efecto sigue igual.
 - Verificado en el navegador a 613 px de ancho: sin animación en la foto, borde inferior en 289 px y botón en 303 px, sin línea visible.
+
+## Seguridad — correcciones del 13/12/2026 (auditoría)
+
+Se corrigieron los tres puntos urgentes de la auditoría local `docs/AUDITORIA-SEGURIDAD-2026-12-13.md`. El informe completo sigue sin commitear.
+
+### C-01 — comentarios y acciones administrativas
+
+- Antes: el panel leía el rol del texto de la cookie sin verificar la firma. Una cookie inventada podía borrar o destacar comentarios; en el respaldo Vercel también podía borrar docentes, obras y agenda.
+- Ahora: `getAdminSessionRole` valida firma y vencimiento, y solo devuelve `admin`, `editor` o `consulta`. Borrar y destacar exigen `admin`.
+- Aplicado en la API de cPanel (`/home/a397078/api-app`) y en el respaldo Vercel (`api/`).
+- En el respaldo también se arregló el guardado de comentarios (`destacado` no estaba definido) y el borrado de comentarios, que estaba roto.
+
+### A-01 — límite de intentos del login
+
+- Antes: el freno usaba el header `X-Forwarded-For`, que el visitante puede cambiar.
+- Ahora: usa la IP real que agrega el proxy (último valor del header) y agrega un freno global de 50 intentos fallidos cada 10 minutos. Un login correcto sigue funcionando aunque el freno global esté activo.
+- Aplicado en cPanel y en el respaldo.
+
+### M-04 — registro de prueba con WhatsApp personal
+
+- Se borró el registro “Mauricio / Webmaster” de `public_html/data/docentes.json`; quedaron 14 docentes.
+- La foto de ese registro se movió de `public_html/assets/images/uploads/` a `private-data/`; su URL pública ya no responde.
+- Copia de los datos previos en `%TEMP%\docentes-produccion-antes-M04.json` (no se sube al repo).
+
+### Pruebas
+
+- API local: 21/21 pruebas en verde, incluidas cookie inventada, cookie armada, sesión firmada, 11 intentos de login y freno global.
+- Producción cPanel: cookie inventada en borrar/destacar comentarios → 401; login real → 204; crear y borrar un comentario de prueba → 200 y borrado confirmado; el registro de prueba ya no aparece.
+- Respaldo Vercel: cookie inventada en agenda/docentes → 401; login real → 204; sesión verificada → 204; deploy Ready.
+- La imagen del registro de prueba ya no responde.
+
+### Vercel: límite de 12 funciones
+
+- El primer deploy del arreglo falló porque el archivo nuevo `api/lib/client-ip.js` superaba el límite de 12 funciones del plan Hobby.
+- Se movió `getClientIp` dentro de `api/lib/rate-limit.js` y se borró `api/lib/client-ip.js`; el proyecto volvió a 12 archivos `.js` bajo `api/` y el deploy quedó Ready.
+
+### Pendiente
+
+- `admin_logs` no existe en Supabase: `logAdminAction` falla en silencio y no hay registro de accesos ni acciones. No se pudo revisar si hubo borrados o destacados previos. Hay que crear la tabla (o decidir otro registro) antes de la próxima tanda.
+- El informe de auditoría sigue sin commitear; describe fallas que ya se corrigieron y otras que siguen abiertas.
