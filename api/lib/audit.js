@@ -1,5 +1,5 @@
 import { getSupabaseAdmin } from './supabase.js';
-import { getClientIp } from './client-ip.js';
+import { getClientIp } from './rate-limit.js';
 
 export async function logAdminAction(role, action, resource, details, req) {
   try {
