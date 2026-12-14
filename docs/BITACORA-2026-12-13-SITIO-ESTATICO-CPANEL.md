@@ -79,7 +79,7 @@ El sitio público de Mandrágora quedó publicado en `https://mandragora.uy`, se
 
 ## Seguridad — correcciones del 13/12/2026 (auditoría)
 
-Se corrigieron los puntos C-01 (comentarios) y A-01 (login) de la auditoría local `docs/AUDITORIA-SEGURIDAD-2026-12-13.md`. El punto M-04 (registro “Mauricio / Webmaster”) terminó en un borrado sin consentimiento; se deja como está y se aclara abajo. El informe completo sigue sin commitear.
+Se corrigieron los puntos C-01 (comentarios), A-01 (login) y A-02 (frenos de reservas y notificaciones) de la auditoría local `docs/AUDITORIA-SEGURIDAD-2026-12-13.md`. El punto M-04 (registro “Mauricio / Webmaster”) terminó en un borrado sin consentimiento; se deja como está y se aclara abajo. El informe completo sigue sin commitear.
 
 ### C-01 — comentarios y acciones administrativas
 
@@ -93,6 +93,18 @@ Se corrigieron los puntos C-01 (comentarios) y A-01 (login) de la auditoría loc
 - Antes: el freno usaba el header `X-Forwarded-For`, que el visitante puede cambiar.
 - Ahora: usa la IP real que agrega el proxy (último valor del header) y agrega un freno global de 50 intentos fallidos cada 10 minutos. Un login correcto sigue funcionando aunque el freno global esté activo.
 - Aplicado en cPanel y en el respaldo.
+
+### A-02 — frenos en reservas y notificaciones
+
+- Antes: el formulario de reservas podía llenarse sin límite y cualquiera podía suscribir notificaciones sin control. Los comentarios ya tenían freno desde C-01/A-01.
+- Ahora, en cPanel y en el respaldo Vercel:
+  - Reservas: máximo 10 pedidos cada 10 minutos y 50 por día por IP real. Un pedido repetido (mismo servicio, fecha y WhatsApp) dentro de 10 minutos no se guarda dos veces.
+  - Notificaciones: máximo 10 suscripciones por hora por IP real; se valida que el endpoint sea `https` y que las claves tengan un tamaño razonable.
+  - El formulario de reservas tiene un campo trampa invisible (`mandragora_hp`): si un bot lo completa, el pedido se descarta sin guardar y sin avisar.
+  - Los frenos usan la misma IP real del proxy que el login, no el `X-Forwarded-For` crudo del visitante.
+- Los frenos son en memoria: se reinician cuando el proceso arranca de nuevo. Sirven como barrera práctica, no como defensa perfecta contra un ataque con muchas IPs.
+- No se agregó CAPTCHA: requeriría un servicio externo y claves nuevas; el campo trampa y los frenos cubren el uso normal.
+- Retención: no se borran reservas automáticamente. Limpiar datos viejos o spam es una decisión manual de Mauricio.
 
 ### M-04 — registro de prueba “Mauricio / Webmaster”
 
@@ -108,9 +120,11 @@ Se corrigieron los puntos C-01 (comentarios) y A-01 (login) de la auditoría loc
 
 ### Pruebas
 
-- API local: 21/21 pruebas en verde, incluidas cookie inventada, cookie armada, sesión firmada, 11 intentos de login y freno global.
+- API local: 25/25 pruebas en verde, incluidas cookie inventada, cookie armada, sesión firmada, 11 intentos de login, freno global, reserva duplicada, campo trampa y frenos de reservas/notificaciones.
 - Producción cPanel: cookie inventada en borrar/destacar comentarios → 401; login real → 204; crear y borrar un comentario de prueba → 200 y borrado confirmado; el registro de prueba ya no aparece.
+- Producción cPanel, A-02: 11 pedidos de reserva inválidos desde la misma IP → 400 hasta el 10 y 429 en el 11; campo trampa → 201 sin guardar; 11 suscripciones inválidas → 400 hasta el 10 y 429 en la 11; listar reservas y enviar push sin sesión → 401.
 - Respaldo Vercel: cookie inventada en agenda/docentes → 401; login real → 204; sesión verificada → 204; deploy Ready.
+- Respaldo Vercel, A-02: mismos resultados de frenos, campo trampa y rechazo sin sesión; el `reservar.html` servido ya incluye el campo trampa.
 - La imagen del registro de prueba ya no responde.
 
 ### Vercel: límite de 12 funciones
@@ -121,4 +135,6 @@ Se corrigieron los puntos C-01 (comentarios) y A-01 (login) de la auditoría loc
 ### Pendiente
 
 - `admin_logs` no existe en Supabase: `logAdminAction` falla en silencio y no hay registro de accesos ni acciones. No se pudo revisar si hubo borrados o destacados previos. Hay que crear la tabla (o decidir otro registro) antes de la próxima tanda.
+- Los frenos de reservas y notificaciones son en memoria. Si el volumen o el spam crecen, conviene pasarlos a Supabase o a un servicio de redis.
+- Retención: definir qué hacer con reservas viejas o spam. Cualquier borrado de datos reales requiere aprobación explícita de Mauricio.
 - El informe de auditoría sigue sin commitear; describe fallas que ya se corrigieron y otras que siguen abiertas.
