@@ -1,6 +1,7 @@
 import { checkAdminPassword, createSessionCookie, isAdminConfigured, hasValidAdminSession, clearSessionCookie } from './lib/admin-auth.js';
 import { logAdminAction } from './lib/audit.js';
 import { checkRateLimit } from './lib/rate-limit.js';
+import { getClientIp } from './lib/client-ip.js';
 
 // Ruta unificada: /api/admin-auth
 // POST con ?action=login → login
@@ -31,10 +32,13 @@ export default async function handler(req, res) {
   // LOGIN
   if (!isAdminConfigured()) return res.status(503).json({ error: 'No configurado' });
 
-  const ip = req.headers?.['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown';
+  const ip = getClientIp(req);
   if (!checkRateLimit(`login:${ip}`)) {
     return res.status(429).json({ error: 'Demasiados intentos. Esperá un minuto.' });
   }
+  // Freno global: aunque se cambie la IP declarada, no se puede probar sin límite.
+  // Un login correcto sigue funcionando aunque el contador global esté agotado.
+  const globalAllowed = checkRateLimit('login:global', 50, 10 * 60_000);
 
   let body = req.body || {};
   if (typeof body === 'string') {
@@ -42,7 +46,10 @@ export default async function handler(req, res) {
   }
 
   const role = checkAdminPassword(body.password);
-  if (!role) return res.status(401).json({ error: 'Credenciales incorrectas' });
+  if (!role) {
+    if (!globalAllowed) return res.status(429).json({ error: 'Demasiados intentos. Esperá unos minutos.' });
+    return res.status(401).json({ error: 'Credenciales incorrectas' });
+  }
 
   res.setHeader('Set-Cookie', createSessionCookie(req, role));
   logAdminAction(role, 'login', 'admin', null, req);

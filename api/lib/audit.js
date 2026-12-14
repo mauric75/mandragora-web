@@ -1,4 +1,5 @@
 import { getSupabaseAdmin } from './supabase.js';
+import { getClientIp } from './client-ip.js';
 
 export async function logAdminAction(role, action, resource, details, req) {
   try {
@@ -9,7 +10,7 @@ export async function logAdminAction(role, action, resource, details, req) {
       action,
       resource: resource || null,
       details: details || null,
-      ip_address: req?.headers?.['x-forwarded-for'] || req?.socket?.remoteAddress || null,
+      ip_address: getClientIp(req || {}),
     });
     if (error) console.error('Audit log error:', error.message);
   } catch (err) {
